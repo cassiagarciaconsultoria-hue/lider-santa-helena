@@ -80,7 +80,7 @@ p{margin:0}
 .nav{position:sticky;top:0;z-index:20;background:rgba(247,244,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .nav .wrap::-webkit-scrollbar{display:none}
-.nav button{flex:0 0 auto;font:600 .95rem var(--body);color:var(--fg-2);background:none;border:0;padding:16px 14px 14px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.nav button{flex:0 0 auto;font:600 .92rem var(--body);color:var(--fg-2);background:none;border:0;padding:16px 10px 14px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
 .nav button:hover{color:var(--ink)}
 .nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--orange)}
 .nav button .num{display:inline-block;font:700 .7rem var(--display);background:var(--green-wash);color:var(--green);border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px}
@@ -122,6 +122,7 @@ section > .sub{color:var(--fg-2);margin-bottom:18px;max-width:760px}
 /* module cards on overview */
 .mod{position:relative;overflow:hidden;border-radius:16px;padding:28px;color:#fff;background:var(--green);min-height:270px;display:flex;flex-direction:column}
 .mod.two{background:var(--ink)}
+.mod.three{background:linear-gradient(120deg,var(--green) 0%,var(--ink) 75%)}
 .mod .tag{font:700 .74rem var(--body);letter-spacing:.16em;text-transform:uppercase;color:#FFD3A8}
 .mod h3{color:#fff;font-size:1.9rem;font-weight:800;margin-top:6px}
 .mod .tl{color:#CFE3D5;margin-top:4px}
@@ -154,6 +155,24 @@ section > .sub{color:var(--fg-2);margin-bottom:18px;max-width:760px}
 .block .cols h5{font:700 .74rem var(--body);letter-spacing:.13em;text-transform:uppercase;color:var(--orange-d);margin:0 0 6px}
 .block .cols ul{margin:0;padding-left:18px;color:var(--fg-2)}
 .block .cols li{margin:3px 0}
+
+/* mentoria */
+.nav button .num.g{background:var(--orange-wash);color:var(--orange-d)}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 28px}
+.subnav button{font:600 .9rem var(--body);color:var(--green);background:var(--green-wash);border:1px solid #CFE1D3;border-radius:99px;padding:7px 15px;cursor:pointer}
+.subnav button:hover{background:var(--green);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);border-top:5px solid var(--green)}
+.step:last-child{border-top-color:var(--orange)}
+.step .sn{font:800 1.5rem var(--display);color:var(--green)}
+.step:last-child .sn{color:var(--orange-d)}
+.step .sm{font-size:.8rem;color:var(--fg-3);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+.step h4{font-size:1.08rem;margin-top:10px}
+.step p{color:var(--fg-2);margin-top:6px;font-size:.95rem}
+.tools .card ul{padding-left:0;list-style:none}
+.tools .card li{padding-left:18px;position:relative}
+.tools .card li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--orange)}
+#m-relatorios,#m-ferramentas{scroll-margin-top:80px}
 
 /* bars */
 .bars{display:flex;flex-direction:column;gap:12px}
@@ -234,7 +253,7 @@ footer .brands .ad{height:26px}
 footer a{color:#fff}
 
 @media (max-width:900px){
-  .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3,.g4,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .perc{grid-template-columns:1fr}
   .vhead{grid-template-columns:1fr}
@@ -242,7 +261,7 @@ footer a{color:#fff}
 @media (max-width:640px){
   body{font-size:16px}
   .wrap{padding:0 18px}
-  .g2,.g3,.g4,.files{grid-template-columns:1fr}
+  .g2,.g3,.g4,.files,.steps{grid-template-columns:1fr}
   .block{grid-template-columns:1fr}
   .block .idx{flex-direction:row;justify-content:flex-start;padding:12px 18px;gap:10px}
   .block .cols{grid-template-columns:1fr}
@@ -294,17 +313,17 @@ footer a{color:#fff}
         <img class="cg" src="img/cassia-branco.png" alt="Cássia Garcia Consultoria">
         <img class="ad" src="img/ana-do-rh-branco.png" alt="Ana do RH">
       </div>
-      <div class="mast-meta">Programa de Desenvolvimento da Liderança<br>Liderança operacional · Safra 2026</div>
+      <div class="mast-meta">Programa de Desenvolvimento da Liderança<br>Treinamento e mentoria · 2026</div>
     </div>
     <div class="hero">
       <div class="kicker">Portal do RH</div>
       <h1>Liderança Santa Helena</h1>
-      <p>Tudo o que aconteceu nos dois módulos do Programa de Desenvolvimento da Liderança, em um só lugar: estrutura dos encontros, perfil do grupo, resultados das pesquisas, percepções da facilitação e todo o material para download.</p>
+      <p>Tudo o que aconteceu no Programa de Desenvolvimento da Liderança, em um só lugar: os dois módulos de treinamento da liderança operacional e a mentoria individual dos gestores, com resultados, percepções, relatórios e todo o material para download.</p>
       <dl class="facts">
-        <div><dt>Módulos</dt><dd>2 · Líder de Si e Líder dos Outros</dd></div>
+        <div><dt>Treinamento</dt><dd>2 módulos · cerca de 120 líderes</dd></div>
         <div><dt>Formato</dt><dd>Presencial · 16h por turma</dd></div>
-        <div><dt>Líderes treinados</dt><dd>Cerca de 120 em 4 turmas</dd></div>
-        <div><dt>Facilitação</dt><dd>Cássia Garcia</dd></div>
+                <div><dt>Mentoria</dt><dd>30 gestores · 4 sessões</dd></div>
+        <div><dt>Realização</dt><dd>Cássia Garcia e Ana Dulce</dd></div>
       </dl>
     </div>
   </div>
@@ -318,6 +337,7 @@ footer a{color:#fff}
     <button role="tab" data-v="modulo-2" aria-selected="false"><span class="num">M2</span>Líder dos Outros</button>
     <button role="tab" data-v="pesquisa" aria-selected="false"><span class="num">M2</span>Pesquisa</button>
     <button role="tab" data-v="percepcoes" aria-selected="false"><span class="num">M2</span>Percepções</button>
+    <button role="tab" data-v="mentoria" aria-selected="false"><span class="num g">GE</span>Mentoria</button>
     <button role="tab" data-v="materiais" aria-selected="false">Materiais</button>
   </div>
 </nav>
@@ -352,11 +372,19 @@ footer a{color:#fff}
       <div class="chips"><span>Comunicação</span><span>Feedback</span><span>Relacionamento</span><span>Líder coach</span><span>Gestão de conflitos</span><span>Gestão de resultados</span></div>
       <div class="go"><button data-goto="modulo-2">Ver o Módulo II →</button></div>
     </div>
+    <div class="mod three" style="grid-column:1/-1;min-height:0">
+      <span class="num">GE</span>
+      <div class="tag">Mentoria individual · Gestores e gerentes · Março a novembro de 2026</div>
+      <h3>Mentoria dos gestores</h3>
+      <p class="tl">30 gestores e gerentes, quatro sessões individuais cada, da execução para a gestão. Conduzida por Ana Dulce.</p>
+      <div class="chips"><span>Diagnóstico com DISC, Âncoras e Sabotadores</span><span>Trilhas por barreira</span><span>Feedback SCI</span><span>Maturidade M1–M4</span><span>PDI 70-20-10</span><span>Sucessão</span></div>
+      <div class="go"><button data-goto="mentoria">Ver a Mentoria →</button></div>
+    </div>
   </div>
 
   <section>
     <h3>Os números do programa</h3>
-    <p class="sub">Alcance e reação dos dois módulos.</p>
+    <p class="sub">Alcance e reação dos dois módulos de treinamento.</p>
     <div class="grid g4">
       <div class="stat"><div class="v">~120</div><div class="l">líderes treinados</div><div class="d">Em 4 turmas, que passaram pelos dois módulos</div></div>
       <div class="stat"><div class="v">16<small>h</small></div><div class="l">de formação por turma</div><div class="d">8h presenciais em cada módulo</div></div>
@@ -757,6 +785,209 @@ footer a{color:#fff}
   </section>
 </div>
 
+<!-- ================= MENTORIA ================= -->
+<div class="view" id="v-mentoria" hidden>
+  <div class="vhead">
+    <div>
+      <div class="kick-dark">Mentoria individual · Gestores e gerentes</div>
+      <h2>Mentoria dos gestores</h2>
+      <p>Em paralelo aos treinamentos da liderança operacional, os gestores e gerentes da Santa Helena passaram por um processo de mentoria individual e confidencial, conduzido por Ana Dulce (Ana do RH®). O objetivo foi acompanhar cada um na passagem da execução para a gestão, alinhado aos temas da especificação ES.RHSH.DEP.032.</p>
+    </div>
+    <span class="badge">Ciclo 2026 concluído</span>
+  </div>
+
+  <div class="subnav" role="navigation" aria-label="Partes da mentoria">
+    <button data-scroll="m-visao">Visão geral</button>
+    <button data-scroll="m-relatorios">Relatórios executivos</button>
+    <button data-scroll="m-ferramentas">Ferramentas utilizadas</button>
+  </div>
+
+  <div id="m-visao">
+  <div class="grid g4">
+    <div class="stat"><div class="v">30</div><div class="l">gestores e gerentes</div><div class="d">Coordenadores, supervisores, chefes de área e 4 gerentes</div></div>
+    <div class="stat"><div class="v">4</div><div class="l">sessões individuais</div><div class="d">Por gestor, de 60 a 90 minutos cada</div></div>
+    <div class="stat"><div class="v">4</div><div class="l">áreas</div><div class="d">Administrativo, Indústria, Agrícola e Automotiva</div></div>
+    <div class="stat o"><div class="v">12</div><div class="l">temas da ES</div><div class="d">Todos cobertos ao longo do ciclo</div></div>
+  </div>
+
+  <section>
+    <h3>Como a mentoria funcionou</h3>
+    <p class="sub">Um processo personalizado, sessão a sessão, com Nova Andradina e Campo Grande atendidas presencialmente e on-line.</p>
+    <div class="grid g4">
+      <div class="card"><h4>Individual e confidencial</h4><p>Cada gestor teve seu espaço para trazer os desafios reais da área, sem exposição ao grupo.</p></div>
+      <div class="card"><h4>Diagnóstico com assessments</h4><p>O ponto de partida foram os testes de perfil DISC, Âncoras de Carreira e Sabotadores, com devolutiva individual.</p></div>
+      <div class="card"><h4>Compromisso entre sessões</h4><p>Toda sessão terminava com uma tarefa prática, e a seguinte começava cobrando o que foi feito.</p></div>
+      <div class="card"><h4>Trilhas por barreira</h4><p>Na Sessão 03, cada gestor seguiu a trilha ligada ao seu principal ponto de desenvolvimento.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h3>A jornada em quatro sessões</h3>
+    <div class="steps">
+      <div class="step"><span class="sn">S01</span><div class="sm">Março/2026 · presencial</div><h4>Diagnóstico inicial</h4><p>Assessments, devolutiva individual e primeiro plano de ação de cada gestor.</p></div>
+      <div class="step"><span class="sn">S02</span><div class="sm">Maio/2026 · on-line</div><h4>Temas centrais</h4><p>Mapeamento dos padrões que se repetiam entre as áreas e dos principais gargalos da liderança.</p></div>
+      <div class="step"><span class="sn">S03</span><div class="sm">Julho/2026 · on-line</div><h4>Aprofundamento</h4><p>Quatro trilhas de acompanhamento, com conceitos, perguntas e exercícios práticos por tema.</p></div>
+      <div class="step"><span class="sn">S04</span><div class="sm">Outubro/2026 · presencial</div><h4>PDI e encerramento</h4><p>Resgate da jornada, autoavaliação e construção do PDI para o gestor seguir de forma autônoma.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="grid g2">
+      <div class="card">
+        <h4>Participantes por área</h4>
+        <p>Total de 30 profissionais.</p>
+        <div class="bars" style="margin-top:18px">
+          <div class="bar-row"><span class="lab">Administrativo</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="val">14</span></div>
+          <div class="bar-row"><span class="lab">Indústria</span><div class="track"><div class="fill" style="width:50%"></div></div><span class="val">7</span></div>
+          <div class="bar-row"><span class="lab">Agrícola</span><div class="track"><div class="fill" style="width:35.7%"></div></div><span class="val">5</span></div>
+          <div class="bar-row"><span class="lab">Automotiva</span><div class="track"><div class="fill" style="width:28.6%"></div></div><span class="val">4</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h4>As quatro trilhas da Sessão 03</h4>
+        <p>Os 12 temas da ES distribuídos por afinidade (29 gestores na sessão).</p>
+        <div class="bars" style="margin-top:18px">
+          <div class="bar-row"><span class="lab">Líder coach: desenvolvimento, feedback, resultados e mudança</span><div class="track"><div class="fill o" style="width:100%"></div></div><span class="val">9</span></div>
+          <div class="bar-row"><span class="lab">Papel do líder, autorresponsabilidade e gestão do tempo</span><div class="track"><div class="fill o" style="width:77.8%"></div></div><span class="val">7</span></div>
+          <div class="bar-row"><span class="lab">Comunicação, relacionamento, conflito e equipe</span><div class="track"><div class="fill o" style="width:77.8%"></div></div><span class="val">7</span></div>
+          <div class="bar-row"><span class="lab">Autoconhecimento e inteligência emocional</span><div class="track"><div class="fill o" style="width:66.7%"></div></div><span class="val">6</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>O que mudou ao longo do ciclo</h3>
+    <p class="sub">Comparação entre o que foi encontrado na Sessão 02 e o que se observou no encerramento.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Tema</th><th>Sessão 02 · ponto de partida</th><th>Sessão 04 · encerramento</th></tr></thead>
+        <tbody>
+          <tr><td>Feedback</td><td>Predominava o feedback informal, sem ritual estruturado em nenhum nível.</td><td>O feedback no modelo SCI passou a fazer parte dos PDIs e dos rituais de gestão. Na Sessão 03, quase metade já aplicava ou estruturava.</td></tr>
+          <tr><td>Desenvolvimento de pessoas</td><td>Delegação confundida com desenvolvimento; poucos PDIs ou planos formais para os liderados.</td><td>Todos saíram com o método para montar o próprio PDI e o do time: quatro fontes de feedback, duas competências prioritárias, 70-20-10 e metas SMART.</td></tr>
+          <tr><td>Maturidade do time</td><td>Pouco critério para avaliar o time.</td><td>A matriz M1–M4 passou a calibrar delegação, acompanhamento e feedback na prática.</td></tr>
+          <tr><td>Delegação e tempo</td><td>A maioria ainda operando no operacional: a transição técnico → gestor era o principal gargalo.</td><td>Os gestores relatam delegar mais e centralizar menos. O desafio agora é transferir responsabilidade com contexto, limites e pontos de controle.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h3>Competências mais trabalhadas no encerramento</h3>
+    <p class="sub">Base: 20 sessões individuais da Sessão 04.</p>
+    <div class="card">
+      <div class="bars">
+        <div class="bar-row"><span class="lab">Desenvolvimento de pessoas e PDI</span><div class="track"><div class="fill" style="width:95%"></div></div><span class="val">95%</span></div>
+        <div class="bar-row"><span class="lab">Sucessão e gestão do conhecimento</span><div class="track"><div class="fill" style="width:65%"></div></div><span class="val">65%</span></div>
+        <div class="bar-row"><span class="lab">Liderança situacional e maturidade</span><div class="track"><div class="fill" style="width:50%"></div></div><span class="val">50%</span></div>
+        <div class="bar-row"><span class="lab">Comunicação e feedback</span><div class="track"><div class="fill" style="width:50%"></div></div><span class="val">50%</span></div>
+        <div class="bar-row"><span class="lab">Delegação</span><div class="track"><div class="fill" style="width:45%"></div></div><span class="val">45%</span></div>
+        <div class="bar-row"><span class="lab">Tecnologia, IA e automação</span><div class="track"><div class="fill" style="width:40%"></div></div><span class="val">40%</span></div>
+        <div class="bar-row"><span class="lab">Gestão do tempo e agenda</span><div class="track"><div class="fill" style="width:30%"></div></div><span class="val">30%</span></div>
+        <div class="bar-row"><span class="lab">Inteligência emocional e conflitos</span><div class="track"><div class="fill" style="width:30%"></div></div><span class="val">30%</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="grid g2">
+      <div class="card otint"><h4 style="color:var(--orange-d)">Gargalos que permanecem</h4><ul>
+        <li><b>Escassez de mão de obra e retenção:</b> saídas logo após a contratação e vagas abertas levam os gestores de volta à operação.</li>
+        <li><b>Dependência de pessoas-chave:</b> funções críticas sem backup ou sucessor pronto.</li>
+        <li><b>Sem tempo protegido para gestão:</b> operação, auditorias e safra consomem a agenda.</li>
+        <li><b>Delegação ainda insegura:</b> o receio de erro leva a conferir tudo.</li>
+        <li><b>Baixa visibilidade dos resultados:</b> entregas retidas até estarem prontas e pouca exposição em fóruns estratégicos.</li></ul></div>
+      <div class="card tint"><h4 style="color:var(--green)">Recomendações finais da consultoria</h4><ul>
+        <li><b>Urgente · Atração e retenção operacional:</b> priorizar no plano de RH 2027 a retenção em funções críticas e o posicionamento salarial de cargos técnicos.</li>
+        <li><b>Urgente · Mapa de sucessão e backups:</b> mapear funções críticas e formalizar backups com PDIs de transferência de conhecimento.</li>
+        <li><b>Alto · Acompanhar a execução dos PDIs:</b> distribuir o material de apoio, definir prazo e fazer checkpoint trimestral com cada gestor.</li>
+        <li><b>Alto · Proteger a agenda de gestão:</b> rituais fixos de one-a-one, feedback SCI e revisão de delegação.</li>
+        <li><b>Médio · Continuidade do programa:</b> novo ciclo com encontros mais curtos e frequentes, estendido a supervisores e encarregados.</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h3>O mesmo padrão nos dois níveis</h3>
+    <p class="sub">O que apareceu na mentoria dos gestores conversa diretamente com o que se viu nos treinamentos da liderança operacional.</p>
+    <div class="grid g3">
+      <div class="card"><h4>Feedback</h4><p>Ausência de cultura de feedback estruturado nos gestores e, na liderança operacional, a ideia de que feedback só pode vir de cima.</p></div>
+      <div class="card"><h4>Execução × gestão</h4><p>Gestores ainda presos ao operacional e líderes operacionais com foco em tarefa e esforço, com pouco domínio de indicadores.</p></div>
+      <div class="card"><h4>Desenvolver pessoas</h4><p>Dificuldade de desenvolver sucessores e de dar autonomia, nos dois níveis da liderança.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h3>Vozes da mentoria</h3>
+    <p class="sub">Falas registradas na sessão de encerramento.</p>
+    <div class="quotes">
+      <div class="quote"><p>Nem tudo de todo mundo é urgente. Comecei a desapegar de querer ser super-herói.</p><div class="who">Administrativo</div></div>
+      <div class="quote"><p>Soltei mais demanda para as equipes; tirou bastante carga operacional.</p><div class="who">Indústria</div></div>
+      <div class="quote"><p>Hoje eu consigo fazer mais observação e parece que estou escutando mais.</p><div class="who">Agrícola</div></div>
+      <div class="quote"><p>Me ajudou bastante, vai me ajudar muito mais, e espero que, por ano que vem, dê sequência.</p><div class="who">Indústria</div></div>
+      <div class="quote"><p>Achei que foi muito valioso (...) todo ano tinha, principalmente em grupo (...) Eu dou muito mais valor.</p><div class="who">Administrativo</div></div>
+    </div>
+  </section>
+  </div>
+
+  <section id="m-relatorios">
+    <h3>Relatórios executivos</h3>
+    <p class="sub">Os relatórios consolidados entregues à Diretoria e ao RH ao longo do programa, com temas centrais, gargalos, destaques, recomendações e próximos passos de cada etapa.</p>
+    <div class="files">
+      <a class="file" href="materiais/mentoria-s01-diagnostico-inicial-7c7aaf01.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span class="tx"><b>Sessão 01 · Diagnóstico inicial</b><span>Março/2026 · Perfil da liderança operacional e da liderança tática e estratégica · 16 páginas · 0,9 MB</span></span><span class="dl">Baixar ↓</span></a>
+      <a class="file" href="materiais/mentoria-s02-relatorio-executivo-75c7659a.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span class="tx"><b>Sessão 02 · Relatório executivo</b><span>Maio/2026 · Temas centrais e gargalos da liderança · 13 páginas · 0,5 MB</span></span><span class="dl">Baixar ↓</span></a>
+      <a class="file" href="materiais/mentoria-s03-relatorio-executivo-afa77b21.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span class="tx"><b>Sessão 03 · Relatório executivo</b><span>Julho/2026 · Aprofundamento nas quatro trilhas · 13 páginas · 0,2 MB</span></span><span class="dl">Baixar ↓</span></a>
+      <a class="file" href="materiais/mentoria-s04-relatorio-executivo-5d14e64b.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span class="tx"><b>Sessão 04 · Relatório de encerramento</b><span>Novembro/2026 · PDI, compromissos e recomendações finais · 13 páginas · 0,2 MB</span></span><span class="dl">Baixar ↓</span></a>
+    </div>
+  </section>
+
+  <section id="m-ferramentas">
+    <h3>Ferramentas utilizadas</h3>
+    <p class="sub">As ferramentas e metodologias aplicadas nas sessões e nas tarefas entre os encontros.</p>
+    <div class="grid g3 tools">
+      <div class="card"><h4>Diagnóstico e autoconhecimento</h4><ul>
+        <li>Perfil comportamental DISC</li>
+        <li>Âncoras de Carreira</li>
+        <li>Sabotadores</li>
+        <li>Radar do Líder e Roda da Liderança</li>
+        <li>Roda da Vida e Pirâmide da Carreira</li>
+        <li>Régua da evolução (Sessão 01 × hoje)</li></ul></div>
+      <div class="card"><h4>Inteligência emocional</h4><ul>
+        <li>Diário das Emoções</li>
+        <li>Protocolo do Gatilho (sinal → pausa → resposta)</li>
+        <li>Teste de crenças limitantes</li>
+        <li>Círculo do Controle e da Influência</li></ul></div>
+      <div class="card"><h4>Condução das sessões</h4><ul>
+        <li>Modelo GROW (meta, realidade, opções, compromisso)</li>
+        <li>Tarefa e compromisso entre sessões</li>
+        <li>Trilhas de desenvolvimento por barreira</li></ul></div>
+      <div class="card"><h4>Papel do líder e gestão do tempo</h4><ul>
+        <li>Framework do papel do líder</li>
+        <li>Auditoria da agenda: gestão × operação</li>
+        <li>Matriz de delegação</li>
+        <li>Matrizes de priorização</li>
+        <li>Diário de gestão do tempo e planner</li>
+        <li>Rituais de gestão: semanal, mensal e trimestral</li></ul></div>
+      <div class="card"><h4>Desenvolvimento de pessoas</h4><ul>
+        <li>Liderança situacional e mapa de maturidade M1–M4</li>
+        <li>Feedback SCI e STAR</li>
+        <li>Start · Stop · Continue</li>
+        <li>One-a-one</li>
+        <li>Matriz 9 Box</li>
+        <li>Avaliação de desempenho (AVD) com plano de ação</li>
+        <li>Conversa de carreira ACE (Aspiração, Competências, Engajamento)</li>
+        <li>PDI 70-20-10 com quatro fontes de feedback e metas SMART</li>
+        <li>Plano de 90 dias (começar, consolidar, revisar)</li></ul></div>
+      <div class="card"><h4>Comunicação e influência</h4><ul>
+        <li>Modelo SCARF</li>
+        <li>Comunicação Não Violenta (CNV)</li>
+        <li>Equação da Confiança</li>
+        <li>Escuta ativa</li>
+        <li>Conversa ganha-ganha</li></ul></div>
+      <div class="card" style="grid-column:1/-1"><h4>Apoio técnico sob medida</h4><p>Guia prático de Análise de Causa Raiz para o PCM (Pareto, 5 Porquês, Ishikawa 6M e FMEA), construído a partir de uma demanda trazida na mentoria.</p></div>
+    </div>
+  </section>
+</div>
+
 <!-- ================= MATERIAIS ================= -->
 <div class="view" id="v-materiais" hidden>
   <div class="vhead">
@@ -780,6 +1011,13 @@ footer a{color:#fff}
     <a class="file" href="materiais/modulo-2-caderno-do-facilitador-b5478004.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span class="tx"><b>Caderno do Facilitador · Módulo II</b><span>Roteiro, atividades, gabaritos e orientações · 22 páginas · 0,5 MB</span></span><span class="dl">Baixar ↓</span></a>
     <a class="file" href="materiais/modulo-2-relatorio-percepcoes-e-pesquisa-4ed04a75.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span class="tx"><b>Relatório do Módulo II</b><span>Percepções da facilitadora e pesquisa de opinião · 3 páginas · 0,4 MB</span></span><span class="dl">Baixar ↓</span></a>
   </div>
+  <div class="grp">Mentoria individual · Gestores</div>
+  <div class="files">
+    <a class="file" href="materiais/mentoria-s01-diagnostico-inicial-7c7aaf01.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span class="tx"><b>Sessão 01 · Diagnóstico inicial</b><span>Março/2026 · 16 páginas · 0,9 MB</span></span><span class="dl">Baixar ↓</span></a>
+    <a class="file" href="materiais/mentoria-s02-relatorio-executivo-75c7659a.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span class="tx"><b>Sessão 02 · Relatório executivo</b><span>Maio/2026 · 13 páginas · 0,5 MB</span></span><span class="dl">Baixar ↓</span></a>
+    <a class="file" href="materiais/mentoria-s03-relatorio-executivo-afa77b21.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span class="tx"><b>Sessão 03 · Relatório executivo</b><span>Julho/2026 · 13 páginas · 0,2 MB</span></span><span class="dl">Baixar ↓</span></a>
+    <a class="file" href="materiais/mentoria-s04-relatorio-executivo-5d14e64b.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span class="tx"><b>Sessão 04 · Relatório de encerramento</b><span>Novembro/2026 · 13 páginas · 0,2 MB</span></span><span class="dl">Baixar ↓</span></a>
+  </div>
   <p class="note">Os resultados da pesquisa de opinião estão consolidados na aba <a href="#pesquisa" data-goto="pesquisa">Pesquisa de opinião</a> e no relatório do Módulo II.</p>
 </div>
 
@@ -796,7 +1034,7 @@ footer a{color:#fff}
 
 <script>
 (function(){
-  var views = ['visao','modulo-1','perfil','modulo-2','pesquisa','percepcoes','materiais'];
+  var views = ['visao','modulo-1','perfil','modulo-2','pesquisa','percepcoes','mentoria','materiais'];
   var tabs = document.querySelectorAll('.nav button');
   function show(v, scroll){
     if (views.indexOf(v) === -1) v = 'visao';
@@ -819,6 +1057,15 @@ footer a{color:#fff}
   tabs.forEach(function(t){ t.addEventListener('click', function(){ go(t.dataset.v); }); });
   document.querySelectorAll('[data-goto]').forEach(function(b){
     b.addEventListener('click', function(e){ e.preventDefault(); go(b.dataset.goto); });
+  });
+  document.querySelectorAll('[data-scroll]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var el = document.getElementById(b.dataset.scroll);
+      if (!el) return;
+      var nav = document.querySelector('.nav');
+      var y = el.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 16;
+      window.scrollTo({top:y, behavior:'smooth'});
+    });
   });
   window.addEventListener('hashchange', function(){ show((location.hash||'').slice(1), true); });
   show((location.hash||'').slice(1), false);
