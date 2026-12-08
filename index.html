@@ -237,8 +237,38 @@ section > .sub{color:var(--fg-2);margin-bottom:18px;max-width:760px}
 .dr-steps span{display:block;font-size:.88rem;color:var(--fg-2);margin-top:4px;line-height:1.4}
 .dr-close{margin-top:18px;font:700 1.15rem/1.35 var(--display);color:var(--ink);border-left:5px solid var(--orange);padding:4px 0 4px 16px;max-width:820px}
 .dr footer.dr-foot{background:var(--card);padding:14px 36px;font-size:.8rem;color:var(--fg-3);border-top:1px solid var(--line)}
+.dr-sub{color:var(--fg-2);margin:-8px 0 14px;font-size:.95rem}
+.dr-chg{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.dr-chg-h,.dr-chg-r{display:grid;grid-template-columns:1fr 1.6fr 1.6fr;gap:0}
+.dr-chg-h span{font:700 .72rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3);padding:9px 14px;background:#FCFBF7}
+.dr-chg-h span:last-child{color:var(--green)}
+.dr-chg-r{border-top:1px solid var(--line)}
+.dr-chg-r>*{padding:10px 14px;font-size:.92rem}
+.dr-chg-r b{color:var(--ink);font-weight:700}
+.dr-chg-r span{color:var(--fg-2)}
+.dr-chg-r span:last-child{color:var(--fg);background:var(--green-wash);position:relative}
+.dr-chg-r span:last-child::before{content:"→";color:var(--green);font-weight:800;margin-right:6px}
+.dr-voices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.dr-voices p{font:700 .98rem/1.35 var(--display);color:var(--ink);border-left:4px solid var(--orange);padding:2px 0 2px 12px}
+.dr-voices span{display:block;font:400 .78rem var(--body);color:var(--fg-3);margin-top:4px}
+.dr-bars{margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:#FCFBF7}
+.dr-bars-t{font:700 .95rem var(--display);color:var(--ink);margin-bottom:10px}
+.dr-bars-t small{font:400 .8rem var(--body);color:var(--fg-3)}
+.dr-bar{display:grid;grid-template-columns:minmax(150px,260px) 1fr 44px;gap:12px;align-items:center;margin:6px 0}
+.dr-bar span{font-size:.9rem;font-weight:600;color:var(--ink)}
+.dr-bar i{height:11px;border-radius:99px;background:#EEE9DC;overflow:hidden;display:block}
+.dr-bar em{display:block;height:100%;background:var(--green);border-radius:99px}
+.dr-bar b{font:700 .9rem var(--display);text-align:right;color:var(--ink)}
+.dr-tb{width:100%;border-collapse:collapse;font-size:.92rem;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.dr-tb th{font:700 .72rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3);text-align:left;padding:9px 12px;background:#FCFBF7;border-bottom:2px solid var(--line)}
+.dr-tb td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--fg-2)}
+.dr-tb td:first-child{font-weight:700;color:var(--ink);width:22%}
+.dr-tb td:nth-child(3){width:10%}
+.dr-tb td:last-child{color:var(--fg)}
+.lv{display:inline-block;font:700 .74rem var(--body);padding:3px 9px;border-radius:99px;white-space:nowrap}
+.lv.c{background:#F7E1DC;color:#A33A22}.lv.a{background:var(--orange-wash);color:var(--orange-d)}.lv.m{background:#F3EFC9;color:#7A6A12}
 @media (max-width:900px){.dr-kpis{grid-template-columns:repeat(3,1fr)}.dr-gar{grid-template-columns:repeat(2,1fr)}.dr-steps{grid-template-columns:repeat(2,1fr)}.dr-res{grid-template-columns:1fr}}
-@media (max-width:640px){.dr-band::after{display:none}.dr-band,.dr-sec{padding-left:20px;padding-right:20px}.dr-kpis{grid-template-columns:repeat(2,1fr)}.dr-2,.dr-3,.dr-gar,.dr-steps{grid-template-columns:1fr}.dr-foot{padding:14px 20px}}
+@media (max-width:640px){.dr-band::after{display:none}.dr-band,.dr-sec{padding-left:20px;padding-right:20px}.dr-kpis{grid-template-columns:repeat(2,1fr)}.dr-2,.dr-3,.dr-gar,.dr-steps,.dr-voices{grid-template-columns:1fr}.dr-chg-h{display:none}.dr-chg-r{grid-template-columns:1fr}.dr-bar{grid-template-columns:1fr 44px}.dr-bar i{grid-column:1/-1;grid-row:2}.dr-tb thead{display:none}.dr-tb tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}.dr-tb td{display:block;border:0;width:auto!important;padding:3px 12px}.dr-foot{padding:14px 20px}}
 
 /* bars */
 .bars{display:flex;flex-direction:column;gap:12px}
@@ -1115,7 +1145,24 @@ footer a{color:#fff}
   </section>
 
   <section class="dr-sec">
-    <h3 class="dr-t"><i>02</i>Mapeamento do perfil da liderança</h3>
+    <h3 class="dr-t"><i>02</i>O que mudou ao longo do ciclo</h3>
+    <p class="dr-sub">Mudanças observadas na mentoria entre a Sessão 02 e o encerramento.</p>
+    <div class="dr-chg">
+      <div class="dr-chg-h"><span>Tema</span><span>Ponto de partida</span><span>Encerramento</span></div>
+      <div class="dr-chg-r"><b>Feedback</b><span>Informal, sem ritual estruturado em nenhum nível.</span><span>Modelo SCI incorporado aos PDIs e aos rituais de gestão.</span></div>
+      <div class="dr-chg-r"><b>Desenvolvimento de pessoas</b><span>Delegação confundida com desenvolvimento; poucos PDIs para os liderados.</span><span>Gestores com método para montar o próprio PDI e o do time (70-20-10 e metas SMART).</span></div>
+      <div class="dr-chg-r"><b>Maturidade do time</b><span>Pouco critério para avaliar a equipe.</span><span>Matriz M1–M4 usada para calibrar delegação, acompanhamento e feedback.</span></div>
+      <div class="dr-chg-r"><b>Delegação e tempo</b><span>Maioria presa ao operacional: a transição técnico → gestor era o principal gargalo.</span><span>Delegam mais e centralizam menos. O desafio agora é delegar com contexto e pontos de controle.</span></div>
+    </div>
+    <div class="dr-voices">
+      <p>“Nem tudo de todo mundo é urgente. Comecei a desapegar de querer ser super-herói.”<span>Administrativo</span></p>
+      <p>“Soltei mais demanda para as equipes; tirou bastante carga operacional.”<span>Indústria</span></p>
+      <p>“Hoje eu consigo fazer mais observação e parece que estou escutando mais.”<span>Agrícola</span></p>
+    </div>
+  </section>
+
+  <section class="dr-sec">
+    <h3 class="dr-t"><i>03</i>Mapeamento do perfil da liderança</h3>
     <div class="dr-2">
       <div class="dr-card">
         <div class="dr-tag">Liderança operacional · cerca de 120 líderes</div>
@@ -1132,7 +1179,7 @@ footer a{color:#fff}
   </section>
 
   <section class="dr-sec">
-    <h3 class="dr-t"><i>03</i>Principais gargalos encontrados</h3>
+    <h3 class="dr-t"><i>04</i>Gargalos do diagnóstico inicial</h3>
     <ol class="dr-gar">
       <li><b>Da execução para a gestão</b><span>Foco em tarefa e esforço, gestão baseada na experiência e pouco domínio dos indicadores e metas da área.</span></li>
       <li><b>Feedback e conflitos</b><span>Não há cultura de feedback: ele é visto como algo só de cima para baixo, e os conflitos ficam encobertos.</span></li>
@@ -1143,7 +1190,7 @@ footer a{color:#fff}
   </section>
 
   <section class="dr-sec">
-    <h3 class="dr-t"><i>04</i>O que foi trabalhado</h3>
+    <h3 class="dr-t"><i>05</i>O que foi trabalhado</h3>
     <div class="dr-3">
       <div class="dr-card"><div class="dr-tag">Módulo I · Líder de Si</div><p>Autoconhecimento, crenças limitantes, perfil comportamental, inteligência emocional, autorresponsabilidade, papel do líder e competências da liderança.</p></div>
       <div class="dr-card"><div class="dr-tag">Módulo II · Líder dos Outros</div><p>Comunicação, feedback, relacionamento, líder coach, gestão de conflitos e gestão de resultados.</p></div>
@@ -1152,10 +1199,36 @@ footer a{color:#fff}
     <div class="dr-comp"><b>Competências desenvolvidas</b>
       <span>Autoconhecimento</span><span>Inteligência emocional</span><span>Autorresponsabilidade</span><span>Papel do líder</span><span>Comunicação e escuta</span><span>Feedback</span><span>Relacionamento e confiança</span><span>Gestão de conflitos</span><span>Desenvolvimento de pessoas</span><span>Delegação e gestão do tempo</span><span>Gestão de resultados e metas</span><span>Sucessão e PDI</span>
     </div>
+    <div class="dr-bars"><div class="dr-bars-t">Competências mais trabalhadas no encerramento da mentoria <small>(base: 20 sessões individuais)</small></div>
+      <div class="dr-bar"><span>Desenvolvimento de pessoas e PDI</span><i><em style="width:95%"></em></i><b>95%</b></div>
+      <div class="dr-bar"><span>Sucessão e gestão do conhecimento</span><i><em style="width:65%"></em></i><b>65%</b></div>
+      <div class="dr-bar"><span>Liderança situacional e maturidade</span><i><em style="width:50%"></em></i><b>50%</b></div>
+      <div class="dr-bar"><span>Comunicação e feedback</span><i><em style="width:50%"></em></i><b>50%</b></div>
+      <div class="dr-bar"><span>Delegação</span><i><em style="width:45%"></em></i><b>45%</b></div>
+      <div class="dr-bar"><span>Tecnologia, IA e automação</span><i><em style="width:40%"></em></i><b>40%</b></div>
+      <div class="dr-bar"><span>Gestão do tempo e agenda</span><i><em style="width:30%"></em></i><b>30%</b></div>
+      <div class="dr-bar"><span>Inteligência emocional e conflitos</span><i><em style="width:30%"></em></i><b>30%</b></div>
+    </div>
+  </section>
+
+  <section class="dr-sec">
+    <h3 class="dr-t"><i>06</i>Gargalos que permanecem</h3>
+    <p class="dr-sub">O que ainda trava a liderança ao final do ciclo, o nível de atenção e o caminho recomendado.</p>
+    <table class="dr-tb">
+      <thead><tr><th>Gargalo</th><th>O que acontece</th><th>Atenção</th><th>Caminho recomendado</th></tr></thead>
+      <tbody>
+        <tr><td>Escassez de mão de obra e retenção</td><td>Saídas logo após a contratação e vagas abertas levam os gestores de volta à operação.</td><td><span class="lv c">Crítico</span></td><td>Plano de atração e retenção operacional no RH 2027, revisando o posicionamento salarial de cargos técnicos.</td></tr>
+        <tr><td>Dependência de pessoas-chave</td><td>Funções críticas sem backup ou sucessor pronto (13 de 20 sessões de encerramento).</td><td><span class="lv c">Crítico</span></td><td>Mapa de sucessão e backups formais, com PDIs de transferência de conhecimento.</td></tr>
+        <tr><td>Sem tempo protegido para gestão</td><td>Operação, auditorias e safra consomem a agenda de liderar.</td><td><span class="lv a">Alto</span></td><td>Rituais fixos de one-a-one, feedback SCI e revisão de delegação.</td></tr>
+        <tr><td>Delegação ainda insegura</td><td>O receio de erro leva a conferir tudo; delegações sem contexto geram ruídos.</td><td><span class="lv a">Alto</span></td><td>Acompanhar a execução dos PDIs com checkpoint trimestral.</td></tr>
+        <tr><td>Baixa visibilidade dos resultados</td><td>Entregas retidas até estarem prontas e pouca exposição em fóruns estratégicos.</td><td><span class="lv m">Médio</span></td><td>Criar espaços para os gestores apresentarem resultados à Diretoria.</td></tr>
+        <tr><td>Cultura de feedback e conflitos encobertos</td><td>Na liderança operacional, feedback ainda é visto como só de cima para baixo.</td><td><span class="lv a">Alto</span></td><td>Rituais de feedback entre pares e de liderado para líder, começando pelos gestores.</td></tr>
+      </tbody>
+    </table>
   </section>
 
   <section class="dr-sec dr-next">
-    <h3 class="dr-t"><i>05</i>Por que continuar em 2027</h3>
+    <h3 class="dr-t"><i>07</i>Por que continuar em 2027</h3>
     <p class="dr-why">O programa construiu a base: a liderança reconhece seus pontos de desenvolvimento e já tem método para evoluir. Sem sustentação, a rotina da safra tende a puxar todos de volta para a operação. A recomendação é consolidar o que foi conquistado e avançar no que ainda falta.</p>
     <ol class="dr-steps">
       <li><b>Sustentar</b><span>Checkpoint trimestral dos PDIs dos gestores e dos compromissos assumidos pela liderança operacional.</span></li>
@@ -1172,7 +1245,7 @@ footer a{color:#fff}
   <section>
     <h3>Versão em PDF</h3>
     <div class="files">
-      <a class="file" href="materiais/relatorio-diretoria-054ffd6d.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span class="tx"><b>Relatório para a Diretoria</b><span>Síntese estratégica do programa · 2 páginas · 0,5 MB</span></span><span class="dl">Baixar ↓</span></a>
+      <a class="file" href="materiais/relatorio-diretoria-72361d19.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span class="tx"><b>Relatório para a Diretoria</b><span>Síntese estratégica do programa · 3 páginas · 0,5 MB</span></span><span class="dl">Baixar ↓</span></a>
     </div>
   </section>
 </div>
